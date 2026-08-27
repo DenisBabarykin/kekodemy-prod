@@ -1,0 +1,570 @@
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/Geist-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Exo 2";
+  src: url("assets/fonts/Exo2-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0e0f13;
+  --foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.68);
+  --orange: #f97316;
+  --blue: #3b82f6;
+  --page-inline: 72px;
+  --page-block: 56px;
+  --page-max: 1440px;
+  --border: rgba(255, 255, 255, 0.1);
+  --surface: #15171d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Geist", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.site-shell {
+  width: 100%;
+  max-width: var(--page-max);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: 64px minmax(360px, 1fr) 96px;
+  padding: var(--page-block) var(--page-inline);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+}
+
+/* Логотип: знак + словесный знак в одну строку, оба оранжевые */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  font-size: 24.14px;
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.logo-mark {
+  display: block;
+  width: auto;
+  height: 1.3em;
+  flex: 0 0 auto;
+  /* нижняя часть знака уходит в градиент; опускаем его, чтобы видимая часть
+     сидела чуть ниже базовой линии, как в образце */
+  position: relative;
+  top: 0.33em;
+}
+
+.wordmark {
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero {
+  width: 100%;
+  height: 360px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.headline-row {
+  width: min(1160px, 100%);
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+}
+
+h1 {
+  width: min(1080px, 100%);
+  margin: 0;
+  font-family: "Exo 2", Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 69px;
+  letter-spacing: -0.96px;
+}
+
+.headline-line {
+  display: block;
+}
+
+h1 strong {
+  color: var(--orange);
+  font: inherit;
+}
+
+.site-footer {
+  min-height: 96px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.site-footer p {
+  width: min(880px, 100%);
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 25px;
+  letter-spacing: -0.085px;
+}
+
+.site-footer a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 160ms ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #78a9ff;
+}
+
+.site-footer a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.site-footer .legal {
+  width: auto;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.site-footer .legal a {
+  color: inherit;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+}
+
+.site-footer .legal a:hover,
+.site-footer .legal a:focus-visible {
+  color: var(--foreground);
+}
+
+/* ---- Cookie-баннер (согласие на Яндекс Метрику) ---- */
+
+.cookie-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 10;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-inline);
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.cookie-banner {
+  pointer-events: auto;
+  width: min(440px, 100%);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner p {
+  margin: 0 0 16px;
+}
+
+.cookie-banner a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.cookie-banner a:hover {
+  color: #78a9ff;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #14110d;
+}
+
+.btn-primary:hover {
+  background: #fb8a3a;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---- Страница политики ---- */
+
+.doc-shell {
+  grid-template-rows: 64px 1fr auto;
+}
+
+.doc {
+  width: min(760px, 100%);
+  padding: 32px 0 48px;
+}
+
+.doc h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.doc .doc-meta {
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+.doc h2 {
+  margin: 36px 0 12px;
+  font-family: "Exo 2", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.doc p,
+.doc li {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.doc ul {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.doc li {
+  margin-bottom: 6px;
+}
+
+.doc a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.doc a:hover {
+  color: #78a9ff;
+}
+
+.doc strong {
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+.doc code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--foreground);
+}
+
+/* ---- Маячок (404.html) ---- */
+
+.beacon-status {
+  margin: 0 0 12px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.beacon .beacon-phrase {
+  margin: 4px 0 20px;
+  font-family: "Exo 2", Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+}
+
+.doc .back {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+.doc .consent-state {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+/* На широких экранах сужаем контейнер, чтобы левый текстовый блок не уезжал от центра */
+@media (min-width: 1600px) {
+  :root {
+    --page-max: 1120px;
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --page-inline: 48px;
+    --page-block: 40px;
+  }
+
+  .site-shell {
+    grid-template-rows: 56px minmax(330px, 1fr) 88px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 330px;
+  }
+
+  .headline-row {
+    min-height: 230px;
+  }
+
+  h1 {
+    font-size: clamp(48px, 5.35vw, 64px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-inline: 24px;
+    --page-block: 28px;
+  }
+
+  .site-shell {
+    grid-template-rows: 44px minmax(0, 1fr) auto;
+    gap: 24px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .hero {
+    min-height: 0;
+    gap: 22px;
+  }
+
+  .headline-row {
+    width: 100%;
+    min-height: 0;
+  }
+
+  h1 {
+    font-size: clamp(34px, 10.4vw, 52px);
+    line-height: 1.07;
+    letter-spacing: -0.02em;
+  }
+
+  .headline-line {
+    display: inline;
+  }
+
+  .headline-line::after {
+    content: " ";
+  }
+
+  .site-footer {
+    min-height: auto;
+  }
+
+  .site-footer p {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.004em;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .site-footer .legal {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .cookie-layer {
+    bottom: 12px;
+    padding: 0 12px;
+  }
+
+  .cookie-banner {
+    width: 100%;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .cookie-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  /* пока баннер открыт — не даём ему перекрыть футер */
+  .has-cookie-banner .site-shell {
+    padding-bottom: calc(var(--page-block) + 168px);
+  }
+
+  .doc h1 {
+    font-size: 30px;
+  }
+
+  .doc h2 {
+    font-size: 19px;
+  }
+
+  .beacon .beacon-phrase {
+    font-size: 30px;
+  }
+
+  .doc p,
+  .doc li {
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --page-inline: 20px;
+    --page-block: 24px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 768px) {
+  :root {
+    --page-block: 32px;
+  }
+
+  .site-shell {
+    grid-template-rows: 48px minmax(280px, 1fr) 72px;
+  }
+
+  .hero {
+    height: 300px;
+    gap: 18px;
+  }
+
+  .headline-row {
+    min-height: 210px;
+  }
+
+  h1 {
+    font-size: clamp(46px, 5.2vw, 58px);
+    line-height: 1.07;
+  }
+
+  .site-footer {
+    min-height: 72px;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 767px) {
+  :root {
+    --page-block: 18px;
+  }
+
+  .site-shell {
+    gap: 14px;
+  }
+
+  .hero {
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: clamp(29px, 8.6vw, 38px);
+  }
+}

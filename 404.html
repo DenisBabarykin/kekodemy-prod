@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0e0f13" />
+    <title>Хакадемия</title>
+    <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="site-shell doc-shell">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label="Хакадемия">
+          <img class="logo-mark" src="/assets/brand-mark.svg" alt="" width="26" height="22" />
+          <span class="wordmark">хакадемия</span>
+        </a>
+      </header>
+
+      <!-- Обычная 404 -->
+      <main class="doc" id="not-found" hidden>
+        <h1>Здесь ничего нет</h1>
+        <p>Такой страницы на сайте нет. Возможно, адрес набран с ошибкой.</p>
+        <a class="back" href="/">← На главную</a>
+      </main>
+
+      <!-- Маячок: показывается только для «секретных» адресов -->
+      <main class="doc beacon" id="beacon" hidden>
+        <p class="beacon-status">// access granted</p>
+        <h1>Поздравляем!</h1>
+        <p>
+          Вами была обнаружена секретная страница. Запомните фразу
+        </p>
+        <p class="beacon-phrase">There is no spoon</p>
+        <p>
+          Применив её в специальное поле при регистрации на платформе после её
+          открытия, Вы получите бонус к характеристикам своего Профиля.
+        </p>
+        <p>
+          Также нам будет интересно узнать вашу историю о том, как вы нашли эту
+          страницу: напишите нам на
+          <a href="mailto:info@hackademy.online?subject=There%20is%20no%20spoon">info@hackademy.online</a>.
+        </p>
+        <p>До встречи в Хакадемии!</p>
+        <a class="back" href="/">← На главную</a>
+      </main>
+
+      <footer class="site-footer">
+        <p class="legal">© 2026 АО «Хакадемия» · <a href="/privacy.html">Политика конфиденциальности</a></p>
+      </footer>
+    </div>
+
+    <div class="cookie-layer">
+    <aside class="cookie-banner" id="cookie-banner" role="region" aria-label="Использование cookie" hidden>
+      <p>
+        Мы используем cookie, чтобы понимать, как читают этот сайт.
+        Подробнее — в <a href="/privacy.html">политике конфиденциальности</a>.
+      </p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-primary" data-consent="granted">Принять</button>
+        <button type="button" class="btn btn-ghost" data-consent="denied">Отклонить</button>
+      </div>
+    </aside>
+    </div>
+
+    <script src="/consent.js" defer></script>
+    <script>
+      /*
+       * Маячок. Адреса не хранятся в открытом виде — только SHA-256 от пути
+       * (в нижнем регистре, без завершающего слэша). Добавить адрес:
+       *   printf '%s' '/новый-путь' | sha256sum
+       * и вписать хеш в список ниже.
+       */
+      (function () {
+        var HASHES = [
+          "702acf7c08d3b03b321d97b4903ad2210d87cee61dae07068d060b8d7dcbd693",
+          "5f33128ffd29fa398db2bf5aefef241b86deb0fbd5f8b6a16c0301805085c4a1",
+          "dc4a31b61ba34aa89fa07c7650773947127a35588936f2219891a36f0ab99fcb",
+          "84a04c248965d2392b463bd74424c512aab08a08ac8c231ccd34591a617c9913"
+        ];
+
+        var path = location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+
+        function show(id) {
+          document.getElementById("not-found").hidden = id !== "not-found";
+          document.getElementById("beacon").hidden = id !== "beacon";
+          if (id === "beacon") document.title = "There is no spoon — Хакадемия";
+        }
+
+        function sha256(text) {
+          var data = new TextEncoder().encode(text);
+          return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+              return ("0" + b.toString(16)).slice(-2);
+            }).join("");
+          });
+        }
+
+        /* Цель в Метрике — только при данном согласии (когда загружен счётчик).
+           Без согласия факт захода всё равно виден по URL страницы в отчётах.
+           consent.js подключён с defer и может отработать позже этого скрипта,
+           поэтому слушаем его событие заранее, а стреляем только при совпадении. */
+        var matched = false, fired = false;
+        function fire() {
+          if (fired || !matched) return;
+          if (typeof window.ym === "function" && window.hkConsent) {
+            fired = true;
+            window.ym(window.hkConsent.counterId, "reachGoal", "beacon_found", { path: path });
+          }
+        }
+        document.addEventListener("hk:consent", function (e) {
+          if (e.detail === "granted") fire();
+        });
+        function trackBeacon() {
+          matched = true;
+          if (window.hkConsent && window.hkConsent.get() === "granted") fire();
+        }
+
+        if (!window.crypto || !crypto.subtle || !window.TextEncoder) {
+          show("not-found");
+          return;
+        }
+
+        sha256(path).then(function (hex) {
+          if (HASHES.indexOf(hex) !== -1) {
+            show("beacon");
+            trackBeacon();
+          } else {
+            show("not-found");
+          }
+        }).catch(function () {
+          show("not-found");
+        });
+      })();
+    </script>
+  </body>
+</html>
